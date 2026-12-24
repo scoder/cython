@@ -71,10 +71,6 @@ Bugs fixed
 * A C compiler "undefined behaviour" warning about ``const`` usage in the memoryview code was resolved.
   Patch by Mike Kruskal.  (Github issue :issue:`8217`)
 
-* Converting a Python integer to an unscoped C++ enum could generate an invalid C++ cast
-  when ``-1`` is not part of the enum values.
-  (Github issue :issue:`8260`)
-
 * Memoryviews incorrectly rejected some item type variants with nested structs.
   Patch by haighcam.  (Github issue :issue:`7968`)
 
@@ -119,6 +115,10 @@ Other changes
 * For large index numbers, implementing ``__getitem__``, ``__setitem__`` or ``__delitem__``
   could pass them though ``Py_ssize_t`` even though the declared argument type would have accepted them.
   (Github issue :issue:`8211`)
+
+* Converting a Python integer to an unscoped C++ enum could generate an invalid C++ cast
+  when ``-1`` is not part of the enum values.
+  (Github issue :issue:`8260`)
 
 * ``cython.typeof(cython.cast(…))`` failed to report the correct type from the cast.
   Patch by vinilpolepalli.  (Github issue :issue:`7366`)
